@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="Explore weekly highs and lows in the European Central Bank's Swiss franc reference rates for the euro.">
+  <title>Franc Fixings · Admir Sabanovic</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="https://admir.dev/">Admir Sabanovic</a>
+      <span>ECB exchange rate archive</span>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Franc Fixings<span>.</span></h1>
+        <p>How many Swiss francs did one euro buy? Explore each week’s highest and lowest ECB reference rates.</p>
+      </div>
+      <div class="filter">
+        <label for="year-filter">Week starting in</label>
+        <select id="year-filter" disabled><option value="all">All years</option></select>
+      </div>
+    </section>
+    <p id="load-status" role="status">Loading the rate archive…</p>
+    <noscript><p>Enable JavaScript to use the explorer, or <a href="data/archive.json">open the observations as JSON</a>.</p></noscript>
+    <div id="explorer" hidden>
+      <section class="metrics" aria-label="Selected period summary">
+        <div><h2>Lowest rate</h2><strong id="lowest">—</strong><small id="lowest-date"></small></div>
+        <div><h2>Highest rate</h2><strong id="highest">—</strong><small id="highest-date"></small></div>
+        <div><h2>Weeks observed</h2><strong id="weeks">—</strong><small id="window"></small></div>
+      </section>
+      <section class="plot" aria-labelledby="plot-heading">
+        <div class="plot-top">
+          <div><h2 id="plot-heading">Weekly range</h2><p>Swiss francs per euro</p></div>
+          <div class="legend" aria-hidden="true"><span class="high">High</span><span class="low">Low</span></div>
+        </div>
+        <div id="plot-area"></div>
+        <p class="chart-note">Each pair of points marks one week’s extremes. <a href="#table-heading">See the exact dates below.</a></p>
+      </section>
+      <section class="ledger" aria-labelledby="table-heading">
+        <div class="ledger-head"><h2 id="table-heading">Weekly observations</h2><p>Newest week first</p></div>
+        <table>
+          <caption class="sr-only">Weekly minimum and maximum reference rates in Swiss francs per euro and the dates when they occurred.</caption>
+          <thead><tr><th scope="col">Week of</th><th scope="col">Low <small>CHF / EUR</small></th><th scope="col">High <small>CHF / EUR</small></th><th scope="col" class="count-col">Fixings</th></tr></thead>
+          <tbody id="weekly-rows"></tbody>
+        </table>
+        <div class="pager">
+          <span id="page-info" role="status"></span>
+          <div><button id="newer" type="button">← Newer</button><button id="older" type="button">Older →</button></div>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p>Source <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-chf.en.html">European Central Bank</a>. A fixing is one published daily reference rate. A week starts on Monday. The first and last weeks use only observations inside the archive window. When a rate repeats, its earliest date is shown.</p>
+      <p><strong>Archive assembled December 2026.</strong> Historical Git author dates follow the observation dates. <a href="https://github.com/AdmireSwe/franc-fixings">Source code and method</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
